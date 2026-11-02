@@ -62,6 +62,29 @@ implementer now; the implementer session is often cleared or restarted
 between tasks and its name can change, so the target is resolved at every
 send. Don't recite this skill back to the user.
 
+## Finding the implementer
+
+ListAgents lists every Claude session on the machine, across all projects,
+so several peers is the normal case and a peer count says nothing. Read the
+peer sessions only: this session's own subagents are listed too (the `/spec`
+fresh-eyes reviewer will be one), and a finished subagent still accepts
+messages, so never pick one of those. Then narrow by name.
+
+The user names an implementer session after its project, with "implementer"
+or "implementation" on the end: `watson-implementer`,
+`cat-automation-implementation`. Take the project's name from this session's
+name without its short suffix (`watson-57` gives `watson`) or from the
+working directory's name, and allow small spelling slips
+(`requirement-buddy-implementer` for `requirements-buddy`). The whole
+project name has to match: `flux-implementer` and
+`flux-assistant-implementer` belong to different projects, and neither is
+the other's. If the user named or picked a peer as the implementer earlier
+in this session and it is still visible, that peer is the match, whatever
+its name.
+
+Exactly one match is the **candidate**. None or several means there is no
+candidate.
+
 ## Sign-off, during /spec
 
 `/spec` can get sign-off at two points. At both, this session lets the user
@@ -85,13 +108,12 @@ spec?", options "Signed off" and "Not yet — more changes". Add "Sign off,
 send to <name> (Recommended)" and put it first; the other two follow in
 `/spec`'s order.
 
-At either point, run ListAgents first and read the peer sessions only, as
-for a handoff. Offer the send option only when exactly one peer session is
-visible, described as "Sends the handoff to <name> (<busy|idle>) once the
-rest of /spec needs nothing from you. /clear that session first if you want
-a fresh context." The name is in the label, so the tag never hides the
-target. With no peer or several, leave it out; the handoff below settles
-the target.
+At either point, run ListAgents first and find the implementer (above).
+Offer the send option only when there is a candidate, described as "Sends
+the handoff to <name> (<busy|idle>) once the rest of /spec needs nothing
+from you. /clear that session first if you want a fresh context." The name
+is in the label, so the tag never hides the target. With no candidate, leave
+it out; the handoff below settles the target.
 
 Either sign-off option at the draft is `/spec`'s explicit sign-off, so
 phase 6 doesn't ask again. Re-read the spec from disk first. If it now has
@@ -105,7 +127,8 @@ all of these hold:
 
 - the fresh-eyes review brought no decisions to the user (fixes it made on
   its own don't count);
-- ListAgents still shows <name> as the only peer session.
+- finding the implementer again, with a fresh ListAgents, still gives
+  <name> as the candidate.
 
 Then compose the handoff (step 1 below), print it in a code block, send it
 without `notify_when_idle`, and say in one line that it went to <name>. The
@@ -125,11 +148,11 @@ handoff hasn't already gone out from sign-off, offer it instead:
 
 1. Compose the message from the handoff template below. Every field comes from
    the spec; don't invent.
-2. Run ListAgents and read the **peer sessions** only. This session's own
-   subagents are listed too (the `/spec` fresh-eyes reviewer will be one), and
-   a finished subagent still accepts messages, so never pick one of those.
-   One peer session: that is the candidate. Several: list them all in the
-   question. None: use the no-peer variant below.
+2. Run ListAgents and find the implementer (above). A candidate: ask about
+   it. No candidate but some peer sessions: in step 4, give "Send to <name>"
+   options for at most two of them, those whose names share this project's
+   name first, and say in the question that the user can type another name
+   through Other. No peer sessions: use the no-peer variant below.
 3. Print the composed message in a code block so the user sees exactly what
    will go out.
 4. Ask with AskUserQuestion: "Send this handoff to <name> (<busy|idle>)? If
@@ -273,9 +296,9 @@ When the verdict is "needed":
 1. Compose one message from the amendment template covering only the items
    that need the implementer. Items that need nothing stay out of it; the
    spec fix resolved them.
-2. Run ListAgents and resolve the target exactly as for a handoff: peer
-   sessions only, never this session's subagents. The implementer session
-   may have a different name than it had at handoff, so resolve it fresh.
+2. Run ListAgents and resolve the target exactly as for a handoff (Finding
+   the implementer, then handoff step 2). The implementer session may have a
+   different name than it had at handoff, so resolve it fresh.
 3. Print the composed message in full in a code block.
 4. Ask with AskUserQuestion: "Send this amendment to <name> (<busy|idle>)?"
    Options: "Send to <name>", "Print only, I'll paste it", "Not yet". Same
