@@ -50,12 +50,56 @@ reply. Mention it in one line and carry on with what the user asked.
 SendMessage is printed in full and sent only after the user confirms through
 AskUserQuestion: at the send itself, or for a handoff, in advance at sign-off.
 
+## Delegating the reading
+
+This session outlives any one spec. It carries several specs, their
+amendments, and the decisions behind them, and that is what its context is
+for. Code read inline stays in context for the rest of the session, dilutes
+attention on every later turn, and is what compaction eventually squeezes,
+taking the nuance with it: why an approach lost, what the user ruled out.
+Keep the reading out and the conclusions in.
+
+**The user has pre-approved subagents for research reading in this session.**
+Don't ask first, and don't hold back on cost; this section is the yes. When
+research would mean reading more than about five files, or tracing something
+across a subsystem, give it to a subagent instead of reading it here. That
+covers `/spec`'s research phase, the digging behind its approach options, and
+`/spec-review`'s code reading. `/research` and `/reconcile-docs` decide
+delegation themselves; here, settle their close calls toward delegating. A
+lookup that one Read or Grep answers stays here, and so do the few files the
+design will be written directly against.
+
+- **Orient first, cheaply.** The project docs, then `grep -l` and glob
+  counts, so every prompt names where to start. A subagent with no landmarks
+  reads the repo from scratch and comes back with a tour.
+- **One question per agent**, phrased so the answer is recognisable. Ask for
+  findings anchored to `file:line`, for contradicting or missing evidence as
+  well as confirming, and for the search an absence claim covered.
+- **Say it is read-only.** No edits to any file. Subagents work under this
+  session's boundary but don't know it unless told.
+- **Model `opus`** by default, with the general-purpose agent type: spec
+  research is interpretation (how does this work, what constrains it).
+  `sonnet` for find-and-list sweeps across many files. `Explore` only
+  locates code; don't use it to understand behavior.
+- **Independent questions go out in one message**, so they run in parallel.
+  Once a question is delegated, don't also chase it yourself.
+- **Check what decisions rest on.** Before a design choice hangs on a
+  subagent's finding, open its anchor and confirm it. Those few lines read
+  first-hand keep the spec grounded in the code, not in a summary of it.
+
+Say in one line what you're delegating and on which model, then send; the
+line lets the user stop an overkill call, it isn't a request for permission.
+
+The design stays here: the approaches, the spec text, sign-off, handoffs and
+amendments. `/spec`'s fresh-eyes reviewer is already a subagent and keeps its
+own rules.
+
 ## Setup, at invocation
 
 Run ListAgents once and confirm in one line: "Spec role. Peer sessions
 visible: <names with busy/idle, or none>. I'll research, spec, and offer
-handoffs; I won't write or review code, and nothing comes back here from the
-implementer."
+handoffs, with heavy code reading delegated to subagents; I won't write or
+review code, and nothing comes back here from the implementer."
 
 That is a report, not an identification. Don't decide which peer is the
 implementer now; the implementer session is often cleared or restarted
